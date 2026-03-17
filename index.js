@@ -4,7 +4,7 @@ import fs from "fs";
 
 inquirer
     .prompt([
-        //buat objek kemudian liat dokumentasi
+        //buat object kemudian liat dokumentasi
         {
             type: "input",
             name: "url",
@@ -12,12 +12,18 @@ inquirer
         }
     ])
     .then((answers) => {
-        //buat variabel untuk tampung input user
+        //buat variable untuk tampung input user - inquirer
         const url = answers.url;
 
-        //eksekusi 
+        //qr-image
         var qr_png = qr.image(url);
         qr_png.pipe(fs.createWriteStream("qr-generated.png"));
+
+        //untuk melihat log url yang sudah di generate
+        fs.writeFile('log.txt', url, (err) => {
+            if (err) throw err;
+            console.log('The file has been saved!');
+        });
     })
     .catch((error) => {
         if (error.isTtyError) {
