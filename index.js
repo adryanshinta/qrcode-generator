@@ -10,7 +10,8 @@ inquirer
         }
     ])
     .then((answers) => {
-        console.log(answers);
+        //buat variabel untuk tampung input user
+        const url = answers.url;
     })
     .catch((error) => {
         if (error.isTtyError) {
