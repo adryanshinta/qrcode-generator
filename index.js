@@ -1,5 +1,6 @@
 import inquirer from 'inquirer';
 import qr from "qr-image";
+import fs from "fs";
 
 inquirer
     .prompt([
@@ -13,6 +14,10 @@ inquirer
     .then((answers) => {
         //buat variabel untuk tampung input user
         const url = answers.url;
+
+        //eksekusi 
+        var qr_png = qr.image(url);
+        qr_png.pipe()
     })
     .catch((error) => {
         if (error.isTtyError) {
