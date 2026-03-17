@@ -17,7 +17,7 @@ inquirer
 
         //eksekusi 
         var qr_png = qr.image(url);
-        qr_png.pipe()
+        qr_png.pipe(fs.createWriteStream("qr-generated.png"));
     })
     .catch((error) => {
         if (error.isTtyError) {
